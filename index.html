@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRIMEX SRL — Product Catalog 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --g-dark: #0f2318;
+    --g-mid: #1e4530;
+    --g-accent: #2d6b46;
+    --g-bright: #3d9b60;
+    --g-light: #e6f2eb;
+    --g-muted: #a8c9b5;
+    --text: #1a1a18;
+    --text-sec: #6b6b68;
+    --border: rgba(0,0,0,0.1);
+    --bg: #fff;
+    --bg-sec: #f7f7f5;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg-sec);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--g-dark);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 12px; color: var(--g-muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; }
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,28,18,0.95) 0%, rgba(10,28,18,0.15) 60%, transparent 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    padding: 0 2rem 3rem;
+  }
+  .hero-tag { font-size: 11px; letter-spacing: 0.12em; color: var(--g-muted); text-transform: uppercase; margin-bottom: 0.6rem; }
+  .hero-title { font-size: clamp(42px, 6vw, 68px); font-weight: 700; color: #fff; line-height: 1.05; margin-bottom: 0.5rem; }
+  .hero-sub { font-size: 16px; color: var(--g-muted); margin-bottom: 1.75rem; }
+  .hero-divider { width: 44px; height: 3px; background: var(--g-accent); margin-bottom: 1.75rem; }
+  .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { font-size: 12px; padding: 5px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75); }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+
+  /* SECTION HEADER */
+  .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; margin-top: 0.5rem; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-sec); text-transform: uppercase; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* PRODUCT GRID */
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 3rem; }
+  .pcard {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  }
+  .pcard:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.09); border-color: var(--g-accent); }
+  .pcard-img {
+    height: 160px;
+    background: var(--g-light);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .pcard-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pcard-img svg { width: 52px; height: 52px; opacity: 0.35; color: var(--g-accent); }
+  .pcard-body { padding: 1rem 1.1rem 1.1rem; }
+  .pcard-cat { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g-accent); margin-bottom: 3px; }
+  .pcard-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .pcard-sku { font-size: 11px; color: var(--text-sec); margin-bottom: 6px; }
+  .pcard-desc { font-size: 12px; color: var(--text-sec); line-height: 1.5; margin-bottom: 10px; }
+  .pcard-footer { display: flex; align-items: center; justify-content: space-between; }
+  .pcard-price { font-size: 16px; font-weight: 700; color: var(--g-accent); }
+  .badge { font-size: 10px; font-weight: 600; padding: 2px 9px; border-radius: 10px; background: var(--g-light); color: var(--g-mid); }
+
+  /* SPEC TABLE */
+  .table-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 3rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: var(--g-dark); }
+  th { padding: 11px 14px; text-align: left; color: var(--g-muted); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--bg-sec); }
+  td:last-child { color: var(--g-accent); font-weight: 600; }
+  @media (max-width: 600px) { table { font-size: 11px; } th, td { padding: 8px 10px; } }
+
+  /* CONTACT */
+  .contact {
+    background: var(--g-dark);
+    border-radius: 12px;
+    padding: 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .contact h3 { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .contact p { font-size: 13px; color: var(--g-muted); }
+  .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { font-size: 13px; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: background 0.15s; }
+  .btn-outline { border: 1px solid var(--g-accent); color: var(--g-muted); background: transparent; }
+  .btn-outline:hover { background: var(--g-accent); color: #fff; }
+  .btn-fill { background: var(--g-accent); color: #fff; border: 1px solid var(--g-accent); }
+  .btn-fill:hover { background: var(--g-mid); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--text-sec); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">TRIMEX SRL</span>
+  <div class="nav-links">
+    <a href="#containers">Containers</a>
+    <a href="#pipes">Pipes</a>
+    <a href="#sheets">Sheets</a>
+    <a href="#granules">Granules</a>
+    <a href="#specs">Specs</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img src="https://www.jambette.com/process-image//build/images/about/usine/Usine-interieur-poteau.png?p=carrousel" alt="TRIMEX SRL production facility" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Product Catalog · 2026</p>
+    <h1 class="hero-title">TRIMEX SRL</h1>
+    <p class="hero-sub">Industrial & Commercial Plastic Solutions</p>
+    <div class="hero-divider"></div>
+    <div class="hero-pills">
+      <span class="pill">12 Products</span>
+      <span class="pill">4 Categories</span>
+      <span class="pill">Made to last</span>
+      <span class="pill">Custom orders welcome</span>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div id="containers" class="section-header">
+    <span class="section-label">Containers & Storage</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="products">
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://www.jambette.com/process-image//build/images/about/usine/Usine-interieur-poteau.png?p=carrousel" alt="Industrial Container 60L" />
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Containers</p>
+        <p class="pcard-name">Industrial Container 60L</p>
+        <p class="pcard-sku">SKU: TC-060 · HDPE · 600×400×300 mm</p>
+        <p class="pcard-desc">Stackable, UV-resistant. Food-safe grade available on request.</p>
+        <div class="pcard-footer"><span class="pcard-price">€18.50</span><span class="badge">Bestseller</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14M5 7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Containers</p>
+        <p class="pcard-name">Storage Crate 30L</p>
+        <p class="pcard-sku">SKU: TC-030 · PP · 400×300×250 mm</p>
+        <p class="pcard-desc">PP reinforced, vented sides. Ideal for logistics and warehousing.</p>
+        <div class="pcard-footer"><span class="pcard-price">€11.00</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Containers</p>
+        <p class="pcard-name">Heavy Duty Bin 120L</p>
+        <p class="pcard-sku">SKU: TC-120 · HDPE · 700×500×480 mm</p>
+        <p class="pcard-desc">Lid included, food-safe. High impact resistance for heavy loads.</p>
+        <div class="pcard-footer"><span class="pcard-price">€34.00</span><span class="badge">New</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pipes" class="section-header">
+    <span class="section-label">Pipes & Fittings</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="products">
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Pipes</p>
+        <p class="pcard-name">PVC Pipe Ø50mm</p>
+        <p class="pcard-sku">SKU: PP-050 · PVC · Ø50 × 6000 mm</p>
+        <p class="pcard-desc">Pressure-rated PN10. 6m lengths. Cut to size available.</p>
+        <div class="pcard-footer"><span class="pcard-price">€4.20/m</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h7m0 0V5m0 7v7"/><path d="M10 12h11"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Fittings</p>
+        <p class="pcard-name">Elbow Fitting 90°</p>
+        <p class="pcard-sku">SKU: PF-090 · PP · Ø50mm</p>
+        <p class="pcard-desc">Solvent weld or push-fit connection. Chemical resistant.</p>
+        <div class="pcard-footer"><span class="pcard-price">€1.80</span><span class="badge">Bestseller</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Fittings</p>
+        <p class="pcard-name">T-Junction Ø50mm</p>
+        <p class="pcard-sku">SKU: PF-TJ50 · PP · Ø50mm equal tee</p>
+        <p class="pcard-desc">Equal tee, chemical resistant grade. Push-fit installation.</p>
+        <div class="pcard-footer"><span class="pcard-price">€2.10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheets" class="section-header">
+    <span class="section-label">Sheets & Profiles</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="products">
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Sheets</p>
+        <p class="pcard-name">HDPE Sheet 4mm</p>
+        <p class="pcard-sku">SKU: SH-004 · HDPE · 2000×1000 mm</p>
+        <p class="pcard-desc">Natural white. Machinable and weldable. Custom sizes available.</p>
+        <div class="pcard-footer"><span class="pcard-price">€42.00</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h20M2 10h20M2 14h20M2 18h20"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Sheets</p>
+        <p class="pcard-name">PP Corrugated Sheet</p>
+        <p class="pcard-sku">SKU: SH-COR · PP · 2400×1200 mm</p>
+        <p class="pcard-desc">Lightweight, waterproof. 4mm flute. Ideal for packaging and signage.</p>
+        <div class="pcard-footer"><span class="pcard-price">€28.00</span><span class="badge">New</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V3l18 18H3z"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Profiles</p>
+        <p class="pcard-name">PVC Angle Profile</p>
+        <p class="pcard-sku">SKU: PR-ANG · PVC · 40×40×2000 mm</p>
+        <p class="pcard-desc">Equal angle profile. Available in grey or white. Cut to length.</p>
+        <div class="pcard-footer"><span class="pcard-price">€6.50</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="granules" class="section-header">
+    <span class="section-label">Granules & Raw Materials</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="products">
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="16" r="2"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Granules</p>
+        <p class="pcard-name">HDPE Granules — Natural</p>
+        <p class="pcard-sku">SKU: GR-HDPE-N · HDPE · 25kg bag</p>
+        <p class="pcard-desc">Virgin grade, MFI 0.3. Suitable for injection and extrusion.</p>
+        <div class="pcard-footer"><span class="pcard-price">€32.00/bag</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="7" r="2"/><circle cx="17" cy="13" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="13" cy="17" r="2"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Granules</p>
+        <p class="pcard-name">PP Granules — Black</p>
+        <p class="pcard-sku">SKU: GR-PP-B · PP · 25kg bag</p>
+        <p class="pcard-desc">Carbon black master batch included. UV stabilised grade.</p>
+        <div class="pcard-footer"><span class="pcard-price">€29.00/bag</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-img">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M12 20v-8"/><path d="M8 16l4-4 4 4"/></svg>
+      </div>
+      <div class="pcard-body">
+        <p class="pcard-cat">Raw Materials</p>
+        <p class="pcard-name">Recycled PET Flakes</p>
+        <p class="pcard-sku">SKU: GR-PET-R · rPET · 500kg bale</p>
+        <p class="pcard-desc">Post-consumer. Washed, sorted, and dried. Food-contact grade.</p>
+        <div class="pcard-footer"><span class="pcard-price">€18.00/bag</span><span class="badge">Eco</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="specs" class="section-header">
+    <span class="section-label">Full Product Spec Sheet</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Product</th><th>SKU</th><th>Material</th><th>Dimensions</th><th>Unit Price</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Industrial Container 60L</td><td>TC-060</td><td>HDPE</td><td>600×400×300 mm</td><td>€18.50</td></tr>
+        <tr><td>Storage Crate 30L</td><td>TC-030</td><td>PP</td><td>400×300×250 mm</td><td>€11.00</td></tr>
+        <tr><td>Heavy Duty Bin 120L</td><td>TC-120</td><td>HDPE</td><td>700×500×480 mm</td><td>€34.00</td></tr>
+        <tr><td>PVC Pipe Ø50mm</td><td>PP-050</td><td>PVC</td><td>Ø50 × 6000 mm</td><td>€4.20/m</td></tr>
+        <tr><td>Elbow Fitting 90°</td><td>PF-090</td><td>PP</td><td>Ø50mm</td><td>€1.80</td></tr>
+        <tr><td>T-Junction Ø50mm</td><td>PF-TJ50</td><td>PP</td><td>Ø50mm</td><td>€2.10</td></tr>
+        <tr><td>HDPE Sheet 4mm</td><td>SH-004</td><td>HDPE</td><td>2000×1000 mm</td><td>€42.00</td></tr>
+        <tr><td>PP Corrugated Sheet</td><td>SH-COR</td><td>PP</td><td>2400×1200 mm</td><td>€28.00</td></tr>
+        <tr><td>PVC Angle Profile</td><td>PR-ANG</td><td>PVC</td><td>40×40×2000 mm</td><td>€6.50</td></tr>
+        <tr><td>HDPE Granules — Natural</td><td>GR-HDPE-N</td><td>HDPE</td><td>25kg bag</td><td>€32.00/bag</td></tr>
+        <tr><td>PP Granules — Black</td><td>GR-PP-B</td><td>PP</td><td>25kg bag</td><td>€29.00/bag</td></tr>
+        <tr><td>Recycled PET Flakes</td><td>GR-PET-R</td><td>rPET</td><td>500kg bale</td><td>€18.00/bag</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="contact" class="contact">
+    <div>
+      <h3>Get in touch</h3>
+      <p>Request a quote, bulk pricing, or custom specifications.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:info@trimex.com" class="btn btn-outline">info@trimex.com</a>
+      <a href="tel:+0000000000" class="btn btn-fill">Call us</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 TRIMEX SRL — Industrial & Commercial Plastic Solutions</p>
+</footer>
+
+</body>
+</html>
